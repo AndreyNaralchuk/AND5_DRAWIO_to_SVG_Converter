@@ -15,23 +15,68 @@ A converter from draw.io diagrams (`.drawio`, `.dio`, `.xml`, plain or compresse
 
 **Status: working.** Version `1.1.0`, self-test 44 of 44 checks passed, also on 4 real draw.io files. Open items: cloud without warning, edge ends at the bounding box, `direction=`, see [Status](docs/README_FULL.md#status).
 
-## 📥 Install
+## 📥 Download
 
-The tool is one Python script. Copy the folder `AND5_DRAWIO_to_SVG_Converter` to any place and run the self-test in that folder:
+Repository: [github.com/AndreyNaralchuk/AND5_DRAWIO_to_SVG_Converter](https://github.com/AndreyNaralchuk/AND5_DRAWIO_to_SVG_Converter), branch `main`. There is no release yet: download the branch.
+
+[![Download main](https://img.shields.io/badge/Download-main.zip-%23181717.svg?style=for-the-badge&logo=github)](https://github.com/AndreyNaralchuk/AND5_DRAWIO_to_SVG_Converter/archive/refs/heads/main.zip)
+
+| Platform | File | Size | Note |
+| :--- | :--- | ---: | :--- |
+| **Windows**, Linux, macOS | [`main.zip`](https://github.com/AndreyNaralchuk/AND5_DRAWIO_to_SVG_Converter/archive/refs/heads/main.zip) | 80 KB | Python 3.8 or later. Script, tests and documentation, no installer |
+
+## Install with PowerShell
+
+Run in a normal PowerShell window. The script downloads the branch `main` to `%LOCALAPPDATA%\AND5_DRAWIO_to_SVG_Converter`, adds the command `mx2svg` to the user `PATH` and runs the self-test.
 
 ```powershell
-# Python 3.8 or later
-python --version
+$dir = Join-Path $env:LOCALAPPDATA 'AND5_DRAWIO_to_SVG_Converter'
+$zip = Join-Path $env:TEMP 'AND5_DRAWIO_to_SVG_Converter-main.zip'
+$tmp = Join-Path $env:TEMP 'AND5_DRAWIO_to_SVG_Converter-main'
+if (-not (Get-Command python -ErrorAction SilentlyContinue)) { throw 'Python 3.8 or later is needed: https://www.python.org/downloads/' }
+
+# Download the branch main
+Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/AndreyNaralchuk/AND5_DRAWIO_to_SVG_Converter/archive/refs/heads/main.zip' -OutFile $zip
+Remove-Item -Recurse -Force $tmp, $dir -ErrorAction SilentlyContinue
+Expand-Archive -Path $zip -DestinationPath $env:TEMP -Force
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+Copy-Item -Recurse -Force (Join-Path $tmp '*') $dir
+Remove-Item -Recurse -Force $zip, $tmp
+
+# Command mx2svg
+Set-Content -Path (Join-Path $dir 'mx2svg.cmd') -Value '@python -I "%~dp0scripts\mx2svg.py" %*' -Encoding Ascii
+$path = [string][Environment]::GetEnvironmentVariable('Path', 'User')
+if (($path -split ';') -notcontains $dir) { [Environment]::SetEnvironmentVariable('Path', ($path.TrimEnd(';') + ';' + $dir).TrimStart(';'), 'User') }
 
 # Self-test: the last line must be RESULT: OK
-python -I .\tests\run_tests.py
+python -I (Join-Path $dir 'tests\run_tests.py')
 ```
 
-| Platform | Needed | Note |
-|---|---|---|
-| **Windows**, Linux, macOS | Python 3.8 or later | One script, standard library only, no installer |
+After the install, open a new console window: `mx2svg convert C:\Docs\flow.drawio`.
 
-To remove the program: delete the folder.
+To update: run the script again. It replaces the folder: a changed `scripts\mx2svg.cfg` is lost.
+
+To remove the program:
+
+```powershell
+$dir = Join-Path $env:LOCALAPPDATA 'AND5_DRAWIO_to_SVG_Converter'
+Remove-Item -Recurse -Force $dir
+$path = ([Environment]::GetEnvironmentVariable('Path', 'User') -split ';' | Where-Object { $_ -and $_ -ne $dir }) -join ';'
+[Environment]::SetEnvironmentVariable('Path', $path, 'User')
+```
+
+## Install with git
+
+Linux, macOS, or Windows with git:
+
+```powershell
+git clone https://github.com/AndreyNaralchuk/AND5_DRAWIO_to_SVG_Converter.git
+cd AND5_DRAWIO_to_SVG_Converter
+python -I tests/run_tests.py                    # last line: RESULT: OK
+python -I scripts/mx2svg.py help
+```
+
+To update: `git pull`. To remove: delete the folder.
 
 ## Result example
 
@@ -98,6 +143,8 @@ python -I .\scripts\mx2svg.py check C:\Docs\flow.drawio.svg --source C:\Docs\flo
 |---|---|
 | `DEBUG_INFO` | `1`: write `DEBUG` lines to the log. Default `0`. |
 | `LOG_PATH` | Log file, or a folder for `mx2svg.log`. Empty: the folder of `mx2svg.py`. |
+
+After [Install with PowerShell](#install-with-powershell) the command is shorter: `mx2svg convert C:\Docs\flow.drawio`.
 
 All options: [docs/README_FULL.md](docs/README_FULL.md#run).
 
