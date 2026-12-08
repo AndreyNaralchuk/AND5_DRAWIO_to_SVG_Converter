@@ -1,0 +1,14 @@
+<mxfile host="mx2svg-test"><diagram id="p1" name="Shapes"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="a" value="Start" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="120" height="60" as="geometry"/></mxCell>
+<mxCell id="b" value="Is the text long enough to need wrapping here?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;" vertex="1" parent="1"><mxGeometry x="240" y="20" width="160" height="100" as="geometry"/></mxCell>
+<mxCell id="c" value="Note shape" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFF9C4;" vertex="1" parent="1"><mxGeometry x="480" y="40" width="120" height="60" as="geometry"/></mxCell>
+<mxCell id="d" value="Lane" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;" vertex="1" parent="1"><mxGeometry x="40" y="180" width="360" height="120" as="geometry"/></mxCell>
+<mxCell id="e" value="Inside lane" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="d"><mxGeometry x="60" y="30" width="120" height="60" as="geometry"/></mxCell>
+<mxCell id="f" value="Hexagon" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;" vertex="1" parent="1"><mxGeometry x="480" y="200" width="120" height="80" as="geometry"/></mxCell>
+<mxCell id="g" value="Cloud" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="660" y="40" width="120" height="80" as="geometry"/></mxCell>
+<mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" value="yes" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;dashed=1;" edge="1" parent="1" source="b" target="f"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2l" value="label child" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="e2"><mxGeometry x="-0.4" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry></mxCell>
+<mxCell id="e3" style="html=1;startArrow=diamondThin;startFill=0;endArrow=ERzeroToMany;" edge="1" parent="1" source="e" target="f"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" style="html=1;endArrow=oval;" edge="1" parent="1" source="c" target="f"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>
